@@ -43,8 +43,8 @@ func main() {
 	// 'Bind' is a list of Go struct instances. The frontend has access to the methods of these instances.
 	// 'Mac' options tailor the application when running an macOS.
 	app := application.New(application.Options{
-		Name:        "bl-gos",
-		Description: "A demo of using raw HTML & CSS",
+		Name:        "BL GOS - EPSON LQ-2190 Dot Matrix",
+		Description: "Sistem Input, Draft, Attachment & Cetak B/L 6 Ply Grand Ocean Shipping",
 		Services: []application.Service{
 			application.NewService(dbService),
 			application.NewService(&GreetService{}),
@@ -63,16 +63,12 @@ func main() {
 	// 'BackgroundColour' is the background colour of the window.
 	// 'URL' is the URL that will be loaded into the webview.
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title: "Window 1",
-		// Window sized to the golden ratio (1000 / 618 ≈ 1.618).
-		Width:  1000,
-		Height: 618,
-		Mac: application.MacWindow{
-			InvisibleTitleBarHeight: 50,
-			Backdrop:                application.MacBackdropTranslucent,
-			TitleBar:                application.MacTitleBarHiddenInset,
-		},
-		BackgroundColour: application.NewRGB(6, 7, 15),
+		Title:     "GRAND OCEAN SHIPPING - B/L Management (LQ-2190)",
+		Width:     1360,
+		Height:    860,
+		MinWidth:  800, // Batas lebar minimum saat jendela diperkecil
+		MinHeight: 600, // Batas tinggi minimum saat jendela diperkecil
+		BackgroundColour: application.NewRGB(248, 250, 252),
 		URL:              "/",
 	})
 
