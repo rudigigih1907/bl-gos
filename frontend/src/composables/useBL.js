@@ -1,4 +1,7 @@
 import { ref } from 'vue'
+import {
+    SaveBL
+} from '../../bindings/bl-gos/services/databaseservice.js'
 
 export function createEmptyBL() {
     const today = new Date().toISOString().split('T')[0]
@@ -44,7 +47,17 @@ export function createEmptyBL() {
 
 export function useBL(statusMsg) {
     const bl = ref(createEmptyBL())
+
+    async function simpanKeMySQL() {
+        try {
+            const res = await SaveBL(bl.value)
+            statusMsg.value = '✔ ' + res
+        } catch (e) {
+            statusMsg.value = 'Gagal simpan ke MySQL: ' + e
+        }
+    }
     return {
-        bl
+        bl,
+        simpanKeMySQL
     }
 }

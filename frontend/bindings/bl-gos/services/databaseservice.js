@@ -6,9 +6,22 @@
 // @ts-ignore: Unused imports
 import { Call as $Call, CancellablePromise as $CancellablePromise, Create as $Create } from "@wailsio/runtime";
 
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore: Unused imports
+import * as models$0 from "../models/models.js";
+
 /**
  * @returns {$CancellablePromise<void>}
  */
 export function ConnectDB() {
     return $Call.ByID(1094232614);
+}
+
+/**
+ * SaveBL hanya membaca query dari file sql/insert_bl.sql dan menyimpannya ke MySQL Server
+ * @param {models$0.BillOfLading} bl
+ * @returns {$CancellablePromise<string>}
+ */
+export function SaveBL(bl) {
+    return $Call.ByID(329462141, bl);
 }

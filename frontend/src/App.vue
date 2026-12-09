@@ -9,7 +9,8 @@ import TabFormBL from './components/TabFormBL.vue'
 const activeTab = ref('form')
 const statusMsg = ref('')
 const {
-  bl
+  bl,
+  simpanKeMySQL,
 } = useBL(statusMsg)
 
 </script>
@@ -23,11 +24,13 @@ const {
         <small>Ukuran Kertas: 9.5" x 12" (24.13 cm x 30.5 cm) | Area Cetak: 21.6 cm x 30.5 cm (72 Baris x 102
           Kolom)</small>
       </div>
+      <div class="actions">
+        <button type="button" class="btn btn-save" @click="simpanKeMySQL">Simpan MySQL</button>
+      </div>
     </header>
 
     <div v-if="statusMsg" class="status-banner">{{ statusMsg }}</div>
 
-    <TabNavigation :activeTab="activeTab" @changeTab="handleTabChange" />
 
     <TabFormBL v-if="activeTab === 'form'" :bl="bl" />
   </div>
