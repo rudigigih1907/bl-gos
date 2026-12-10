@@ -6,6 +6,7 @@ import { useBL } from './composables/useBL.js'
 import TabNavigation from './components/TabNavigation.vue'
 import TabFormBL from './components/TabFormBL.vue'
 import TabSavedList from './components/TabSavedList.vue'
+import TabAttachment from './components/TabAttachment.vue'
 
 const activeTab = ref('form')
 const statusMsg = ref('')
@@ -54,5 +55,6 @@ async function handleSelectBL(item) {
     <TabFormBL v-if="activeTab === 'form'" :bl="bl" />
     <TabSavedList v-if="activeTab === 'list'" :savedBLs="savedBLs" @reloadList="loadSavedBLs"
       @selectBL="handleSelectBL" />
+    <TabAttachment v-if="activeTab === 'attachment'" :bl="bl" @printAttachment="jenis => cetakAttachment(bl, jenis)" />
   </div>
 </template>
