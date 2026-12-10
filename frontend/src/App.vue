@@ -5,13 +5,31 @@ import './assets/bl-app.css'
 import { useBL } from './composables/useBL.js'
 import TabNavigation from './components/TabNavigation.vue'
 import TabFormBL from './components/TabFormBL.vue'
+import TabSavedList from './components/TabSavedList.vue'
 
 const activeTab = ref('form')
 const statusMsg = ref('')
 const {
   bl,
+  savedBLs,
   simpanKeMySQL,
+  loadSavedBLs,
 } = useBL(statusMsg)
+
+async function handleTabChange(tabName) {
+  activeTab.value = tabName
+  if (tabName === 'form') {
+    activeTab.value = tabName
+  } else if (tabName === 'list') {
+    await loadSavedBLs()
+  }
+}
+
+async function handleSelectBL(item) {
+  bl.value = { ...item }
+  activeTab.value = 'form'
+  statusMsg.value = '✔ Berhasil memuat B/L ' + item.bl_no + ' dari database MySQL.'
+}
 
 </script>
 
@@ -31,7 +49,10 @@ const {
 
     <div v-if="statusMsg" class="status-banner">{{ statusMsg }}</div>
 
+    <TabNavigation :activeTab="activeTab" @changeTab="handleTabChange" />
 
     <TabFormBL v-if="activeTab === 'form'" :bl="bl" />
+    <TabSavedList v-if="activeTab === 'list'" :savedBLs="savedBLs" @reloadList="loadSavedBLs"
+      @selectBL="handleSelectBL" />
   </div>
 </template>

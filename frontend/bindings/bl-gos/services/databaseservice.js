@@ -18,6 +18,15 @@ export function ConnectDB() {
 }
 
 /**
+ * @returns {$CancellablePromise<models$0.BillOfLading[]>}
+ */
+export function GetBLList() {
+    return $Call.ByID(3893240892).then(/** @type {($result: any) => any} */(($result) => {
+        return $$createType1($result);
+    }));
+}
+
+/**
  * SaveBL hanya membaca query dari file sql/insert_bl.sql dan menyimpannya ke MySQL Server
  * @param {models$0.BillOfLading} bl
  * @returns {$CancellablePromise<string>}
@@ -25,3 +34,7 @@ export function ConnectDB() {
 export function SaveBL(bl) {
     return $Call.ByID(329462141, bl);
 }
+
+// Private type creation functions
+const $$createType0 = models$0.BillOfLading.createFrom;
+const $$createType1 = $Create.Array($$createType0);

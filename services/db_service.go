@@ -84,3 +84,43 @@ func (s *DatabaseService) SaveBL(bl models.BillOfLading) (string, error) {
 
 	return fmt.Sprintf("B/L %s berhasil disimpan ke database MySQL!", bl.BLNo), nil
 }
+
+func (s *DatabaseService) GetBLList() ([]models.BillOfLading, error) {
+	if s.db == nil {
+		if err := s.ConnectDB(); err != nil {
+			return nil, fmt.Errorf("belum terhubung ke MySQL: %v", err)
+		}
+	}
+	
+	rows, err := s.db.Query(`
+		SELECT id, bl_no, serial_no, shipper, consignee, notify_party, pre_carriage, place_of_receipt,
+		ocean_vessel, port_of_loading, port_of_discharge, place_of_delivery, arrival_contact,
+		marks_and_numbers, no_of_pkgs, description_of_goods, gross_weight, measurement,
+		total_containers_words, freight_and_charges, revenue_tons, rate, per_unit, prepaid,
+		collect, exchange_rate, prepaid_at, payable_at, place_of_issue,
+		DATE_FORMAT(date_of_issue, '%Y-%m-%d'), total_prepaid_national, no_of_original_bl,
+		DATE_FORMAT(laden_on_board_date, '%Y-%m-%d'), laden_on_board_by,
+		attachment_desc, attachment_marks
+		FROM bills_of_lading ORDER BY id DESC LIMIT 100`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var list []models.BillOfLading
+	for rows.Next() {
+		var b models.BillOfLading
+		if err := rows.Scan(
+			&b.ID, &b.BLNo, &b.SerialNo, &b.Shipper, &b.Consignee, &b.NotifyParty, &b.PreCarriage, &b.PlaceOfReceipt,
+			&b.OceanVessel, &b.PortOfLoading, &b.PortOfDischarge, &b.PlaceOfDelivery, &b.ArrivalContact,
+			&b.MarksAndNumbers, &b.NoOfPkgs, &b.DescriptionOfGoods, &b.GrossWeight, &b.Measurement,
+			&b.TotalContainersWords, &b.FreightAndCharges, &b.RevenueTons, &b.Rate, &b.PerUnit, &b.Prepaid,
+			&b.Collect, &b.ExchangeRate, &b.PrepaidAt, &b.PayableAt, &b.PlaceOfIssue,
+			&b.DateOfIssue, &b.TotalPrepaidNational, &b.NoOfOriginalBL,
+			&b.LadenOnBoardDate, &b.LadenOnBoardBy, &b.AttachmentDesc, &b.AttachmentMarks,
+		); err == nil {
+			list = append(list, b)
+		}
+	}
+	return list, nil
+}

@@ -1,6 +1,7 @@
 import { ref } from 'vue'
 import {
-    SaveBL
+    SaveBL,
+    GetBLList
 } from '../../bindings/bl-gos/services/databaseservice.js'
 
 export function createEmptyBL() {
@@ -47,17 +48,30 @@ export function createEmptyBL() {
 
 export function useBL(statusMsg) {
     const bl = ref(createEmptyBL())
+    const savedBLs = ref([])
 
     async function simpanKeMySQL() {
         try {
             const res = await SaveBL(bl.value)
             statusMsg.value = '✔ ' + res
+            await loadSavedBLs()
         } catch (e) {
             statusMsg.value = 'Gagal simpan ke MySQL: ' + e
         }
     }
+
+    async function loadSavedBLs() {
+        try {
+            savedBLs.value = (await GetBLList()) || []
+        } catch (_) {
+            savedBLs.value = []
+        }
+    }
+    
     return {
         bl,
-        simpanKeMySQL
+        savedBLs,
+        simpanKeMySQL,
+        loadSavedBLs
     }
 }
