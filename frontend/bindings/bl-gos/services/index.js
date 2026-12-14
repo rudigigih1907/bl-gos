@@ -4,7 +4,9 @@
 
 import * as BLService from "./blservice.js";
 import * as DatabaseService from "./databaseservice.js";
+import * as PrinterService from "./printerservice.js";
 export {
     BLService,
-    DatabaseService
+    DatabaseService,
+    PrinterService
 };

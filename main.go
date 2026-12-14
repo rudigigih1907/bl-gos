@@ -37,6 +37,7 @@ func main() {
 
 	dbService := services.NewDatabaseService()
 	blService := services.NewBLService(dbService)
+	printerService := services.NewPrinterService(dbService, blService)
 
 	// Create a new Wails application by providing the necessary options.
 	// Variables 'Name' and 'Description' are for application metadata.
@@ -49,6 +50,7 @@ func main() {
 		Services: []application.Service{
 			application.NewService(dbService),
 			application.NewService(blService),
+			application.NewService(printerService),
 			application.NewService(&GreetService{}),
 		},
 		Assets: application.AssetOptions{

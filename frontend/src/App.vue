@@ -3,6 +3,8 @@ import { ref, onMounted } from 'vue'
 import './assets/bl-app.css'
 
 import { useBL } from './composables/useBL.js'
+import { usePrinter } from './composables/usePrinter.js'
+
 import TabNavigation from './components/TabNavigation.vue'
 import TabFormBL from './components/TabFormBL.vue'
 import TabSavedList from './components/TabSavedList.vue'
@@ -16,6 +18,12 @@ const {
   simpanKeMySQL,
   loadSavedBLs,
 } = useBL(statusMsg)
+
+const {
+  printers,
+  selectedPrinter,
+  initPrinters
+} = usePrinter(statusMsg)
 
 async function handleTabChange(tabName) {
   activeTab.value = tabName
@@ -32,6 +40,14 @@ async function handleSelectBL(item) {
   statusMsg.value = '✔ Berhasil memuat B/L ' + item.bl_no + ' dari database MySQL.'
 }
 
+onMounted(async () => {
+  try {
+    await initPrinters()
+  } catch (e) {
+    statusMsg.value = 'Info Inisialisasi: ' + e
+  }
+})
+
 </script>
 
 <template>
@@ -44,6 +60,9 @@ async function handleSelectBL(item) {
           Kolom)</small>
       </div>
       <div class="actions">
+        <select v-model="selectedPrinter" class="printer-select">
+          <option v-for="p in printers" :key="p" :value="p">{{ p }}</option>
+        </select>
         <button type="button" class="btn btn-save" @click="simpanKeMySQL">Simpan MySQL</button>
       </div>
     </header>
